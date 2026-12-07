@@ -1,9 +1,9 @@
 /// Generated file. Do not edit.
 ///
-/// Locales: 1
-/// Strings: 397
+/// Locales: 2
+/// Strings: 610 (305 per locale)
 ///
-/// Built on 2023-09-30 at 09:59 UTC
+/// Built on 2026-12-07 at 21:28 UTC
 
 // coverage:ignore-file
 // ignore_for_file: type=lint
@@ -22,7 +22,8 @@ const AppLocale _baseLocale = AppLocale.en;
 /// - Locale locale = AppLocale.en.flutterLocale // get flutter locale from enum
 /// - if (LocaleSettings.currentLocale == AppLocale.en) // locale check
 enum AppLocale with BaseAppLocale<AppLocale, _StringsEn> {
-	en(languageCode: 'en', build: _StringsEn.build);
+	en(languageCode: 'en', build: _StringsEn.build),
+	id(languageCode: 'id', build: _StringsId.build);
 
 	const AppLocale({required this.languageCode, this.scriptCode, this.countryCode, required this.build}); // ignore: unused_element
 
@@ -541,6 +542,63 @@ class _StringsEn implements BaseTranslations<AppLocale, _StringsEn> {
 	String get video_unavailable_content => 'Cannot fetch streams. There may be restrictions in place that prevent watching this video.';
 	String get video_file_error => 'Cannot Load File';
 	String get video_file_error_content => 'Unable to load the video file. Please ensure this file exists and is located in a directory accessible by the application.';
+	String get options_appearance => 'Appearance & theme';
+	String get options_setup_guide => 'Setup guide';
+	String get theme_settings_title => 'Appearance & Theme';
+	String get theme_mode_label => 'Theme mode';
+	String get theme_mode_light => 'Light';
+	String get theme_mode_dark => 'Dark';
+	String get theme_mode_amoled => 'AMOLED Black';
+	String get theme_dynamic_color => 'Material You (Dynamic Color)';
+	String get theme_dynamic_color_subtitle => 'Adapt app colors to your Android wallpaper';
+	String get onboarding_welcome_title => 'Welcome to Jidousha';
+	String get onboarding_welcome_subtitle => 'Learn languages naturally through videos, books, and instant dictionary lookups — with one-tap Anki flashcards.';
+	String get onboarding_feature_player_title => 'Watch with Interactive Subtitles';
+	String get onboarding_feature_player_desc => 'Play YouTube or local videos and tap any word in the subtitles to look it up immediately.';
+	String get onboarding_feature_reader_title => 'Read Books, Manga & Web';
+	String get onboarding_feature_reader_desc => 'Read EPUB novels, Mokuro manga, web articles, or clipboard text with a built-in pop-up dictionary.';
+	String get onboarding_feature_dictionary_title => 'Fast Offline Dictionaries & Anki';
+	String get onboarding_feature_dictionary_desc => 'Import Yomichan or Migaku dictionaries and mine flashcards directly into AnkiDroid.';
+	String get onboarding_language_title => 'Choose Your Languages';
+	String get onboarding_language_subtitle => 'Pick the app display language and the language you want to learn.';
+	String get onboarding_dictionary_title => 'Install a Dictionary';
+	String get onboarding_dictionary_subtitle => 'Jidousha uses offline dictionaries (Yomichan / Migaku .zip) so word lookups work anywhere, even without internet.';
+	String onboarding_dictionary_installed({required Object count}) => '${count} dictionary(ies) installed';
+	String get onboarding_dictionary_none => 'No dictionaries installed yet';
+	String get onboarding_dictionary_import_btn => 'Import Dictionary Now';
+	String get onboarding_dictionary_tip => 'Tip: Download a free Yomichan dictionary (such as JMdict for Japanese) as a .zip file, then import it here or later from the menu.';
+	String get onboarding_anki_title => 'Connect AnkiDroid (Optional)';
+	String get onboarding_anki_subtitle => 'Grant AnkiDroid API permission so Jidousha can export vocabulary, screenshots, and audio straight to your decks.';
+	String get onboarding_anki_status_connected => 'AnkiDroid connected & ready';
+	String get onboarding_anki_status_permission_needed => 'AnkiDroid detected — tap below to grant permission';
+	String get onboarding_anki_status_not_installed => 'AnkiDroid not detected (you can install it anytime)';
+	String get onboarding_anki_grant_btn => 'Grant AnkiDroid Permission';
+	String get onboarding_anki_recheck_btn => 'Check Connection Again';
+	String get onboarding_theme_title => 'Personalize Your Look';
+	String get onboarding_theme_subtitle => 'Choose your preferred Material 3 theme. You can change this anytime from the top menu.';
+	String get onboarding_next => 'Next';
+	String get onboarding_back => 'Back';
+	String get onboarding_skip => 'Skip';
+	String get onboarding_finish => 'Start Learning';
+	String onboarding_step_indicator({required Object current, required Object total}) => 'Step ${current} of ${total}';
+	String get home_quickstart_title => 'Getting Started';
+	String get home_dict_no_dicts_title => 'No dictionary installed yet';
+	String get home_dict_no_dicts_desc => 'Import a Yomichan or Migaku dictionary (.zip) to start looking up words.';
+	String get home_dict_ready_title => 'Ready to look up words';
+	String get home_dict_ready_desc => 'Tap the search bar above to look up any word, kanji, or reading in your installed dictionaries.';
+	String get home_action_search_word => 'Search Dictionary';
+	String get home_action_manage_dicts => 'Manage Dictionaries';
+	String get home_action_create_card => 'Create Anki Card';
+	String get home_action_setup_guide => 'Setup Guide';
+	String get home_player_empty_title => 'Start Watching & Mining';
+	String get home_player_empty_desc => 'Open a video from YouTube, local storage, or a network stream. Tap any word in the subtitles for instant definitions.';
+	String get home_player_action_launch => 'Open Active Source';
+	String get home_player_action_switch => 'Switch Video Source';
+	String get home_reader_empty_title => 'Start Reading with Pop-up Dictionary';
+	String get home_reader_empty_desc => 'Read EPUB books, Mokuro manga, web pages, or clipboard text. Tap or select any word to look it up and make flashcards.';
+	String get home_reader_action_launch => 'Open Active Reader';
+	String get home_reader_action_switch => 'Switch Reader Source';
+	String active_source_label({required Object source}) => 'Active source: ${source}';
 }
 
 // Path: retrying_in
@@ -567,6 +625,191 @@ class _StringsViewRepliesEn {
 		one: 'SHOW ${n} REPLY',
 		other: 'SHOW ${n} REPLIES',
 	);
+}
+
+// Path: <root>
+class _StringsId extends _StringsEn {
+
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	_StringsId.build({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  $meta = TranslationMetadata(
+		    locale: AppLocale.id,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super.build(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		super.$meta.setFlatMapFunction($meta.getTranslation); // copy base translations to super.$meta
+		$meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <id>.
+	@override final TranslationMetadata<AppLocale, _StringsEn> $meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => $meta.getTranslation(key) ?? super.$meta.getTranslation(key);
+
+	@override late final _StringsId _root = this; // ignore: unused_field
+
+	// Translations
+	@override String get dictionary_media_type => 'Kamus';
+	@override String get player_media_type => 'Pemutar';
+	@override String get reader_media_type => 'Pembaca';
+	@override String get viewer_media_type => 'Penampil';
+	@override String get back => 'Kembali';
+	@override String get search => 'Cari';
+	@override String get search_ellipsis => 'Cari kata...';
+	@override String get show_more => 'Tampilkan Lebih Banyak';
+	@override String get show_menu => 'Tampilkan Menu';
+	@override String get stash => 'Simpan';
+	@override String get pick_image => 'Pilih Gambar';
+	@override String get undo => 'Urungkan';
+	@override String get copy => 'Salin';
+	@override String get clear => 'Bersihkan';
+	@override String get creator => 'Pembuat Kartu';
+	@override String get share => 'Bagikan';
+	@override String get resume_last_media => 'Lanjutkan Media Terakhir';
+	@override String get change_source => 'Ganti Sumber';
+	@override String get launch_source => 'Buka Sumber';
+	@override String get card_creator => 'Pembuat Kartu';
+	@override String get target_language => 'Bahasa target';
+	@override String get show_options => 'Tampilkan Opsi';
+	@override String get switch_profiles => 'Ganti Profil';
+	@override String get dictionaries => 'Kamus';
+	@override String get enhancements => 'Peningkatan';
+	@override String get app_locale => 'Bahasa aplikasi';
+	@override String get app_locale_warning => 'Addon dan peningkatan komunitas dikelola oleh pengembang masing-masing sehingga mungkin tampil dalam bahasa aslinya.';
+	@override String get dialog_play => 'PUTAR';
+	@override String get dialog_read => 'BACA';
+	@override String get dialog_view => 'LIHAT';
+	@override String get dialog_edit => 'UBAH';
+	@override String get dialog_export => 'EKSPOR';
+	@override String get dialog_import => 'IMPOR';
+	@override String get dialog_close => 'TUTUP';
+	@override String get dialog_clear => 'BERSIHKAN';
+	@override String get dialog_create => 'BUAT';
+	@override String get dialog_delete => 'HAPUS';
+	@override String get dialog_cancel => 'BATAL';
+	@override String get dialog_select => 'PILIH';
+	@override String get dialog_stash => 'SIMPAN';
+	@override String get dialog_search => 'CARI';
+	@override String get dialog_exit => 'KELUAR';
+	@override String get dialog_share => 'BAGIKAN';
+	@override String get dialog_pop => 'KELUARKAN';
+	@override String get dialog_save => 'SIMPAN';
+	@override String get dialog_set => 'ATUR';
+	@override String get dialog_browse => 'JELAJAHI';
+	@override String get dialog_channel => 'KANAL';
+	@override String get dialog_directory => 'DIREKTORI';
+	@override String get dialog_crop => 'POTONG';
+	@override String get dialog_connect => 'HUBUNGKAN';
+	@override String get dialog_append => 'TAMBAHKAN';
+	@override String get dialog_record => 'REKAM';
+	@override String get dialog_manage => 'KELOLA';
+	@override String get dialog_stop => 'BERHENTI';
+	@override String get dialog_done => 'SELESAI';
+	@override String get reset => 'Atur Ulang';
+	@override String get dialog_launch_ankidroid => 'BUKA ANKIDROID';
+	@override String get media_item_delete_confirmation => 'Item ini akan dihapus dari riwayat. Apakah kamu yakin?';
+	@override String get dictionaries_delete_confirmation => 'Menghapus kamus juga akan menghapus semua riwayat pencarian kamus. Apakah kamu yakin?';
+	@override String get mappings_delete_confirmation => 'Profil ini akan dihapus. Apakah kamu yakin?';
+	@override String get catalog_delete_confirmation => 'Katalog ini akan dihapus. Apakah kamu yakin?';
+	@override String get dictionaries_deleting_data => 'Menghapus data kamus...';
+	@override String get dictionaries_menu_empty => 'Impor kamus untuk mulai menggunakan';
+	@override String get options_theme_light => 'Gunakan tema terang';
+	@override String get options_theme_dark => 'Gunakan tema gelap';
+	@override String get options_appearance => 'Tampilan & tema';
+	@override String get options_setup_guide => 'Panduan setup awal';
+	@override String get options_incognito_on => 'Aktifkan mode penyamaran';
+	@override String get options_incognito_off => 'Matikan mode penyamaran';
+	@override String get options_dictionaries => 'Kelola kamus';
+	@override String get options_profiles => 'Profil ekspor';
+	@override String get options_enhancements => 'Peningkatan pengguna';
+	@override String get options_language => 'Pengaturan bahasa';
+	@override String get options_github => 'Lihat repositori di GitHub';
+	@override String get options_attribution => 'Lisensi dan atribusi';
+	@override String get options_copy => 'Salin';
+	@override String get options_collapse => 'Tutup';
+	@override String get options_expand => 'Perluas';
+	@override String get options_delete => 'Hapus';
+	@override String get options_show => 'Tampilkan';
+	@override String get options_hide => 'Sembunyikan';
+	@override String get options_edit => 'Ubah';
+	@override String get info_empty_home_tab => 'Riwayat masih kosong';
+	@override String get delete_in_progress => 'Sedang menghapus';
+	@override String get import_format => 'Format impor';
+	@override String get import_in_progress => 'Sedang mengimpor';
+	@override String get import_start => 'Menyiapkan impor...';
+	@override String get import_clean => 'Membersihkan ruang kerja...';
+	@override String import_extract_count({required Object n}) => 'Mengekstrak ${n} berkas...';
+	@override String get import_extract => 'Mengekstrak berkas...';
+	@override String import_name({required Object name}) => 'Mengimpor 『${name}』...';
+	@override String get import_entries => 'Memproses entri...';
+	@override String import_found_entry({required Object count}) => 'Ditemukan ${count} entri...';
+	@override String import_found_tag({required Object count}) => 'Ditemukan ${count} tag...';
+	@override String import_found_frequency({required Object count}) => 'Ditemukan ${count} entri frekuensi...';
+	@override String import_found_pitch({required Object count}) => 'Ditemukan ${count} entri aksen nada...';
+	@override String import_write_entry({required Object count, required Object total}) => 'Menulis entri:\n${count} / ${total}';
+	@override String import_write_tag({required Object count, required Object total}) => 'Menulis tag:\n${count} / ${total}';
+	@override String get cancel => 'Batal';
+	@override String get display_settings => 'Pengaturan Tampilan';
+	@override String get theme_settings_title => 'Tampilan & Tema';
+	@override String get theme_mode_label => 'Mode tema';
+	@override String get theme_mode_light => 'Terang';
+	@override String get theme_mode_dark => 'Gelap';
+	@override String get theme_mode_amoled => 'Hitam AMOLED';
+	@override String get theme_dynamic_color => 'Material You (Warna Dinamis)';
+	@override String get theme_dynamic_color_subtitle => 'Sesuaikan warna aplikasi dengan wallpaper Android';
+	@override String get onboarding_welcome_title => 'Selamat Datang di Jidousha';
+	@override String get onboarding_welcome_subtitle => 'Belajar bahasa secara alami lewat video, buku, dan kamus instan — langsung jadi kartu Anki dalam satu ketukan.';
+	@override String get onboarding_feature_player_title => 'Tonton dengan Subtitle Interaktif';
+	@override String get onboarding_feature_player_desc => 'Putar video YouTube atau lokal lalu ketuk kata apa pun di subtitle untuk melihat artinya seketika.';
+	@override String get onboarding_feature_reader_title => 'Baca Buku, Manga & Web';
+	@override String get onboarding_feature_reader_desc => 'Baca novel EPUB, manga Mokuro, artikel web, atau teks clipboard dengan kamus pop-up terintegrasi.';
+	@override String get onboarding_feature_dictionary_title => 'Kamus Offline Cepat & Anki';
+	@override String get onboarding_feature_dictionary_desc => 'Impor kamus Yomichan atau Migaku dan buat kartu belajar langsung ke AnkiDroid.';
+	@override String get onboarding_language_title => 'Pilih Bahasa';
+	@override String get onboarding_language_subtitle => 'Pilih bahasa tampilan aplikasi dan bahasa target yang ingin kamu pelajari.';
+	@override String get onboarding_dictionary_title => 'Pasang Kamus';
+	@override String get onboarding_dictionary_subtitle => 'Jidousha menggunakan kamus offline (format .zip Yomichan / Migaku) agar pencarian kata bekerja cepat kapan saja, bahkan tanpa internet.';
+	@override String onboarding_dictionary_installed({required Object count}) => '${count} kamus sudah terpasang';
+	@override String get onboarding_dictionary_none => 'Belum ada kamus terpasang';
+	@override String get onboarding_dictionary_import_btn => 'Impor Kamus Sekarang';
+	@override String get onboarding_dictionary_tip => 'Tips: Unduh kamus Yomichan gratis (seperti JMdict untuk bahasa Jepang) dalam format .zip, lalu impor di sini atau nanti lewat menu.';
+	@override String get onboarding_anki_title => 'Hubungkan AnkiDroid (Opsional)';
+	@override String get onboarding_anki_subtitle => 'Berikan izin API AnkiDroid agar Jidousha bisa mengekspor kosakata, tangkapan layar, dan audio langsung ke deck milikmu.';
+	@override String get onboarding_anki_status_connected => 'AnkiDroid terhubung & siap digunakan';
+	@override String get onboarding_anki_status_permission_needed => 'AnkiDroid terdeteksi — ketuk di bawah untuk memberi izin';
+	@override String get onboarding_anki_status_not_installed => 'AnkiDroid belum terpasang (bisa dipasang kapan saja nanti)';
+	@override String get onboarding_anki_grant_btn => 'Berikan Izin AnkiDroid';
+	@override String get onboarding_anki_recheck_btn => 'Cek Koneksi Lagi';
+	@override String get onboarding_theme_title => 'Atur Tampilan';
+	@override String get onboarding_theme_subtitle => 'Pilih tema Material 3 favoritmu. Kamu bisa mengubahnya kapan saja lewat menu di pojok kanan atas.';
+	@override String get onboarding_next => 'Lanjut';
+	@override String get onboarding_back => 'Kembali';
+	@override String get onboarding_skip => 'Lewati';
+	@override String get onboarding_finish => 'Mulai Belajar';
+	@override String onboarding_step_indicator({required Object current, required Object total}) => 'Langkah ${current} dari ${total}';
+	@override String get home_quickstart_title => 'Mulai Belajar';
+	@override String get home_dict_no_dicts_title => 'Belum ada kamus terpasang';
+	@override String get home_dict_no_dicts_desc => 'Impor kamus Yomichan atau Migaku (.zip) agar kamu bisa mulai mencari arti kata.';
+	@override String get home_dict_ready_title => 'Siap mencari kosakata';
+	@override String get home_dict_ready_desc => 'Ketuk kolom pencarian di atas untuk mencari kata, kanji, atau bacaan di kamus yang sudah terpasang.';
+	@override String get home_action_search_word => 'Cari di Kamus';
+	@override String get home_action_manage_dicts => 'Kelola Kamus';
+	@override String get home_action_create_card => 'Buat Kartu Anki';
+	@override String get home_action_setup_guide => 'Panduan Setup';
+	@override String get home_player_empty_title => 'Mulai Menonton & Belajar';
+	@override String get home_player_empty_desc => 'Buka video dari YouTube, penyimpanan lokal, atau stream jaringan. Ketuk kata apa pun di subtitle untuk melihat artinya seketika.';
+	@override String get home_player_action_launch => 'Buka Sumber Aktif';
+	@override String get home_player_action_switch => 'Ganti Sumber Video';
+	@override String get home_reader_empty_title => 'Mulai Membaca dengan Kamus Pop-up';
+	@override String get home_reader_empty_desc => 'Baca buku EPUB, manga Mokuro, halaman web, atau teks clipboard. Ketuk atau pilih kata untuk melihat artinya dan membuat kartu belajar.';
+	@override String get home_reader_action_launch => 'Buka Pembaca Aktif';
+	@override String get home_reader_action_switch => 'Ganti Sumber Bacaan';
+	@override String active_source_label({required Object source}) => 'Sumber aktif: ${source}';
 }
 
 /// Flat map(s) containing all translations.
@@ -976,6 +1219,227 @@ extension on _StringsEn {
 			case 'video_unavailable_content': return 'Cannot fetch streams. There may be restrictions in place that prevent watching this video.';
 			case 'video_file_error': return 'Cannot Load File';
 			case 'video_file_error_content': return 'Unable to load the video file. Please ensure this file exists and is located in a directory accessible by the application.';
+			case 'options_appearance': return 'Appearance & theme';
+			case 'options_setup_guide': return 'Setup guide';
+			case 'theme_settings_title': return 'Appearance & Theme';
+			case 'theme_mode_label': return 'Theme mode';
+			case 'theme_mode_light': return 'Light';
+			case 'theme_mode_dark': return 'Dark';
+			case 'theme_mode_amoled': return 'AMOLED Black';
+			case 'theme_dynamic_color': return 'Material You (Dynamic Color)';
+			case 'theme_dynamic_color_subtitle': return 'Adapt app colors to your Android wallpaper';
+			case 'onboarding_welcome_title': return 'Welcome to Jidousha';
+			case 'onboarding_welcome_subtitle': return 'Learn languages naturally through videos, books, and instant dictionary lookups — with one-tap Anki flashcards.';
+			case 'onboarding_feature_player_title': return 'Watch with Interactive Subtitles';
+			case 'onboarding_feature_player_desc': return 'Play YouTube or local videos and tap any word in the subtitles to look it up immediately.';
+			case 'onboarding_feature_reader_title': return 'Read Books, Manga & Web';
+			case 'onboarding_feature_reader_desc': return 'Read EPUB novels, Mokuro manga, web articles, or clipboard text with a built-in pop-up dictionary.';
+			case 'onboarding_feature_dictionary_title': return 'Fast Offline Dictionaries & Anki';
+			case 'onboarding_feature_dictionary_desc': return 'Import Yomichan or Migaku dictionaries and mine flashcards directly into AnkiDroid.';
+			case 'onboarding_language_title': return 'Choose Your Languages';
+			case 'onboarding_language_subtitle': return 'Pick the app display language and the language you want to learn.';
+			case 'onboarding_dictionary_title': return 'Install a Dictionary';
+			case 'onboarding_dictionary_subtitle': return 'Jidousha uses offline dictionaries (Yomichan / Migaku .zip) so word lookups work anywhere, even without internet.';
+			case 'onboarding_dictionary_installed': return ({required Object count}) => '${count} dictionary(ies) installed';
+			case 'onboarding_dictionary_none': return 'No dictionaries installed yet';
+			case 'onboarding_dictionary_import_btn': return 'Import Dictionary Now';
+			case 'onboarding_dictionary_tip': return 'Tip: Download a free Yomichan dictionary (such as JMdict for Japanese) as a .zip file, then import it here or later from the menu.';
+			case 'onboarding_anki_title': return 'Connect AnkiDroid (Optional)';
+			case 'onboarding_anki_subtitle': return 'Grant AnkiDroid API permission so Jidousha can export vocabulary, screenshots, and audio straight to your decks.';
+			case 'onboarding_anki_status_connected': return 'AnkiDroid connected & ready';
+			case 'onboarding_anki_status_permission_needed': return 'AnkiDroid detected — tap below to grant permission';
+			case 'onboarding_anki_status_not_installed': return 'AnkiDroid not detected (you can install it anytime)';
+			case 'onboarding_anki_grant_btn': return 'Grant AnkiDroid Permission';
+			case 'onboarding_anki_recheck_btn': return 'Check Connection Again';
+			case 'onboarding_theme_title': return 'Personalize Your Look';
+			case 'onboarding_theme_subtitle': return 'Choose your preferred Material 3 theme. You can change this anytime from the top menu.';
+			case 'onboarding_next': return 'Next';
+			case 'onboarding_back': return 'Back';
+			case 'onboarding_skip': return 'Skip';
+			case 'onboarding_finish': return 'Start Learning';
+			case 'onboarding_step_indicator': return ({required Object current, required Object total}) => 'Step ${current} of ${total}';
+			case 'home_quickstart_title': return 'Getting Started';
+			case 'home_dict_no_dicts_title': return 'No dictionary installed yet';
+			case 'home_dict_no_dicts_desc': return 'Import a Yomichan or Migaku dictionary (.zip) to start looking up words.';
+			case 'home_dict_ready_title': return 'Ready to look up words';
+			case 'home_dict_ready_desc': return 'Tap the search bar above to look up any word, kanji, or reading in your installed dictionaries.';
+			case 'home_action_search_word': return 'Search Dictionary';
+			case 'home_action_manage_dicts': return 'Manage Dictionaries';
+			case 'home_action_create_card': return 'Create Anki Card';
+			case 'home_action_setup_guide': return 'Setup Guide';
+			case 'home_player_empty_title': return 'Start Watching & Mining';
+			case 'home_player_empty_desc': return 'Open a video from YouTube, local storage, or a network stream. Tap any word in the subtitles for instant definitions.';
+			case 'home_player_action_launch': return 'Open Active Source';
+			case 'home_player_action_switch': return 'Switch Video Source';
+			case 'home_reader_empty_title': return 'Start Reading with Pop-up Dictionary';
+			case 'home_reader_empty_desc': return 'Read EPUB books, Mokuro manga, web pages, or clipboard text. Tap or select any word to look it up and make flashcards.';
+			case 'home_reader_action_launch': return 'Open Active Reader';
+			case 'home_reader_action_switch': return 'Switch Reader Source';
+			case 'active_source_label': return ({required Object source}) => 'Active source: ${source}';
+			default: return null;
+		}
+	}
+}
+
+extension on _StringsId {
+	dynamic _flatMapFunction(String path) {
+		switch (path) {
+			case 'dictionary_media_type': return 'Kamus';
+			case 'player_media_type': return 'Pemutar';
+			case 'reader_media_type': return 'Pembaca';
+			case 'viewer_media_type': return 'Penampil';
+			case 'back': return 'Kembali';
+			case 'search': return 'Cari';
+			case 'search_ellipsis': return 'Cari kata...';
+			case 'show_more': return 'Tampilkan Lebih Banyak';
+			case 'show_menu': return 'Tampilkan Menu';
+			case 'stash': return 'Simpan';
+			case 'pick_image': return 'Pilih Gambar';
+			case 'undo': return 'Urungkan';
+			case 'copy': return 'Salin';
+			case 'clear': return 'Bersihkan';
+			case 'creator': return 'Pembuat Kartu';
+			case 'share': return 'Bagikan';
+			case 'resume_last_media': return 'Lanjutkan Media Terakhir';
+			case 'change_source': return 'Ganti Sumber';
+			case 'launch_source': return 'Buka Sumber';
+			case 'card_creator': return 'Pembuat Kartu';
+			case 'target_language': return 'Bahasa target';
+			case 'show_options': return 'Tampilkan Opsi';
+			case 'switch_profiles': return 'Ganti Profil';
+			case 'dictionaries': return 'Kamus';
+			case 'enhancements': return 'Peningkatan';
+			case 'app_locale': return 'Bahasa aplikasi';
+			case 'app_locale_warning': return 'Addon dan peningkatan komunitas dikelola oleh pengembang masing-masing sehingga mungkin tampil dalam bahasa aslinya.';
+			case 'dialog_play': return 'PUTAR';
+			case 'dialog_read': return 'BACA';
+			case 'dialog_view': return 'LIHAT';
+			case 'dialog_edit': return 'UBAH';
+			case 'dialog_export': return 'EKSPOR';
+			case 'dialog_import': return 'IMPOR';
+			case 'dialog_close': return 'TUTUP';
+			case 'dialog_clear': return 'BERSIHKAN';
+			case 'dialog_create': return 'BUAT';
+			case 'dialog_delete': return 'HAPUS';
+			case 'dialog_cancel': return 'BATAL';
+			case 'dialog_select': return 'PILIH';
+			case 'dialog_stash': return 'SIMPAN';
+			case 'dialog_search': return 'CARI';
+			case 'dialog_exit': return 'KELUAR';
+			case 'dialog_share': return 'BAGIKAN';
+			case 'dialog_pop': return 'KELUARKAN';
+			case 'dialog_save': return 'SIMPAN';
+			case 'dialog_set': return 'ATUR';
+			case 'dialog_browse': return 'JELAJAHI';
+			case 'dialog_channel': return 'KANAL';
+			case 'dialog_directory': return 'DIREKTORI';
+			case 'dialog_crop': return 'POTONG';
+			case 'dialog_connect': return 'HUBUNGKAN';
+			case 'dialog_append': return 'TAMBAHKAN';
+			case 'dialog_record': return 'REKAM';
+			case 'dialog_manage': return 'KELOLA';
+			case 'dialog_stop': return 'BERHENTI';
+			case 'dialog_done': return 'SELESAI';
+			case 'reset': return 'Atur Ulang';
+			case 'dialog_launch_ankidroid': return 'BUKA ANKIDROID';
+			case 'media_item_delete_confirmation': return 'Item ini akan dihapus dari riwayat. Apakah kamu yakin?';
+			case 'dictionaries_delete_confirmation': return 'Menghapus kamus juga akan menghapus semua riwayat pencarian kamus. Apakah kamu yakin?';
+			case 'mappings_delete_confirmation': return 'Profil ini akan dihapus. Apakah kamu yakin?';
+			case 'catalog_delete_confirmation': return 'Katalog ini akan dihapus. Apakah kamu yakin?';
+			case 'dictionaries_deleting_data': return 'Menghapus data kamus...';
+			case 'dictionaries_menu_empty': return 'Impor kamus untuk mulai menggunakan';
+			case 'options_theme_light': return 'Gunakan tema terang';
+			case 'options_theme_dark': return 'Gunakan tema gelap';
+			case 'options_appearance': return 'Tampilan & tema';
+			case 'options_setup_guide': return 'Panduan setup awal';
+			case 'options_incognito_on': return 'Aktifkan mode penyamaran';
+			case 'options_incognito_off': return 'Matikan mode penyamaran';
+			case 'options_dictionaries': return 'Kelola kamus';
+			case 'options_profiles': return 'Profil ekspor';
+			case 'options_enhancements': return 'Peningkatan pengguna';
+			case 'options_language': return 'Pengaturan bahasa';
+			case 'options_github': return 'Lihat repositori di GitHub';
+			case 'options_attribution': return 'Lisensi dan atribusi';
+			case 'options_copy': return 'Salin';
+			case 'options_collapse': return 'Tutup';
+			case 'options_expand': return 'Perluas';
+			case 'options_delete': return 'Hapus';
+			case 'options_show': return 'Tampilkan';
+			case 'options_hide': return 'Sembunyikan';
+			case 'options_edit': return 'Ubah';
+			case 'info_empty_home_tab': return 'Riwayat masih kosong';
+			case 'delete_in_progress': return 'Sedang menghapus';
+			case 'import_format': return 'Format impor';
+			case 'import_in_progress': return 'Sedang mengimpor';
+			case 'import_start': return 'Menyiapkan impor...';
+			case 'import_clean': return 'Membersihkan ruang kerja...';
+			case 'import_extract_count': return ({required Object n}) => 'Mengekstrak ${n} berkas...';
+			case 'import_extract': return 'Mengekstrak berkas...';
+			case 'import_name': return ({required Object name}) => 'Mengimpor 『${name}』...';
+			case 'import_entries': return 'Memproses entri...';
+			case 'import_found_entry': return ({required Object count}) => 'Ditemukan ${count} entri...';
+			case 'import_found_tag': return ({required Object count}) => 'Ditemukan ${count} tag...';
+			case 'import_found_frequency': return ({required Object count}) => 'Ditemukan ${count} entri frekuensi...';
+			case 'import_found_pitch': return ({required Object count}) => 'Ditemukan ${count} entri aksen nada...';
+			case 'import_write_entry': return ({required Object count, required Object total}) => 'Menulis entri:\n${count} / ${total}';
+			case 'import_write_tag': return ({required Object count, required Object total}) => 'Menulis tag:\n${count} / ${total}';
+			case 'cancel': return 'Batal';
+			case 'display_settings': return 'Pengaturan Tampilan';
+			case 'theme_settings_title': return 'Tampilan & Tema';
+			case 'theme_mode_label': return 'Mode tema';
+			case 'theme_mode_light': return 'Terang';
+			case 'theme_mode_dark': return 'Gelap';
+			case 'theme_mode_amoled': return 'Hitam AMOLED';
+			case 'theme_dynamic_color': return 'Material You (Warna Dinamis)';
+			case 'theme_dynamic_color_subtitle': return 'Sesuaikan warna aplikasi dengan wallpaper Android';
+			case 'onboarding_welcome_title': return 'Selamat Datang di Jidousha';
+			case 'onboarding_welcome_subtitle': return 'Belajar bahasa secara alami lewat video, buku, dan kamus instan — langsung jadi kartu Anki dalam satu ketukan.';
+			case 'onboarding_feature_player_title': return 'Tonton dengan Subtitle Interaktif';
+			case 'onboarding_feature_player_desc': return 'Putar video YouTube atau lokal lalu ketuk kata apa pun di subtitle untuk melihat artinya seketika.';
+			case 'onboarding_feature_reader_title': return 'Baca Buku, Manga & Web';
+			case 'onboarding_feature_reader_desc': return 'Baca novel EPUB, manga Mokuro, artikel web, atau teks clipboard dengan kamus pop-up terintegrasi.';
+			case 'onboarding_feature_dictionary_title': return 'Kamus Offline Cepat & Anki';
+			case 'onboarding_feature_dictionary_desc': return 'Impor kamus Yomichan atau Migaku dan buat kartu belajar langsung ke AnkiDroid.';
+			case 'onboarding_language_title': return 'Pilih Bahasa';
+			case 'onboarding_language_subtitle': return 'Pilih bahasa tampilan aplikasi dan bahasa target yang ingin kamu pelajari.';
+			case 'onboarding_dictionary_title': return 'Pasang Kamus';
+			case 'onboarding_dictionary_subtitle': return 'Jidousha menggunakan kamus offline (format .zip Yomichan / Migaku) agar pencarian kata bekerja cepat kapan saja, bahkan tanpa internet.';
+			case 'onboarding_dictionary_installed': return ({required Object count}) => '${count} kamus sudah terpasang';
+			case 'onboarding_dictionary_none': return 'Belum ada kamus terpasang';
+			case 'onboarding_dictionary_import_btn': return 'Impor Kamus Sekarang';
+			case 'onboarding_dictionary_tip': return 'Tips: Unduh kamus Yomichan gratis (seperti JMdict untuk bahasa Jepang) dalam format .zip, lalu impor di sini atau nanti lewat menu.';
+			case 'onboarding_anki_title': return 'Hubungkan AnkiDroid (Opsional)';
+			case 'onboarding_anki_subtitle': return 'Berikan izin API AnkiDroid agar Jidousha bisa mengekspor kosakata, tangkapan layar, dan audio langsung ke deck milikmu.';
+			case 'onboarding_anki_status_connected': return 'AnkiDroid terhubung & siap digunakan';
+			case 'onboarding_anki_status_permission_needed': return 'AnkiDroid terdeteksi — ketuk di bawah untuk memberi izin';
+			case 'onboarding_anki_status_not_installed': return 'AnkiDroid belum terpasang (bisa dipasang kapan saja nanti)';
+			case 'onboarding_anki_grant_btn': return 'Berikan Izin AnkiDroid';
+			case 'onboarding_anki_recheck_btn': return 'Cek Koneksi Lagi';
+			case 'onboarding_theme_title': return 'Atur Tampilan';
+			case 'onboarding_theme_subtitle': return 'Pilih tema Material 3 favoritmu. Kamu bisa mengubahnya kapan saja lewat menu di pojok kanan atas.';
+			case 'onboarding_next': return 'Lanjut';
+			case 'onboarding_back': return 'Kembali';
+			case 'onboarding_skip': return 'Lewati';
+			case 'onboarding_finish': return 'Mulai Belajar';
+			case 'onboarding_step_indicator': return ({required Object current, required Object total}) => 'Langkah ${current} dari ${total}';
+			case 'home_quickstart_title': return 'Mulai Belajar';
+			case 'home_dict_no_dicts_title': return 'Belum ada kamus terpasang';
+			case 'home_dict_no_dicts_desc': return 'Impor kamus Yomichan atau Migaku (.zip) agar kamu bisa mulai mencari arti kata.';
+			case 'home_dict_ready_title': return 'Siap mencari kosakata';
+			case 'home_dict_ready_desc': return 'Ketuk kolom pencarian di atas untuk mencari kata, kanji, atau bacaan di kamus yang sudah terpasang.';
+			case 'home_action_search_word': return 'Cari di Kamus';
+			case 'home_action_manage_dicts': return 'Kelola Kamus';
+			case 'home_action_create_card': return 'Buat Kartu Anki';
+			case 'home_action_setup_guide': return 'Panduan Setup';
+			case 'home_player_empty_title': return 'Mulai Menonton & Belajar';
+			case 'home_player_empty_desc': return 'Buka video dari YouTube, penyimpanan lokal, atau stream jaringan. Ketuk kata apa pun di subtitle untuk melihat artinya seketika.';
+			case 'home_player_action_launch': return 'Buka Sumber Aktif';
+			case 'home_player_action_switch': return 'Ganti Sumber Video';
+			case 'home_reader_empty_title': return 'Mulai Membaca dengan Kamus Pop-up';
+			case 'home_reader_empty_desc': return 'Baca buku EPUB, manga Mokuro, halaman web, atau teks clipboard. Ketuk atau pilih kata untuk melihat artinya dan membuat kartu belajar.';
+			case 'home_reader_action_launch': return 'Buka Pembaca Aktif';
+			case 'home_reader_action_switch': return 'Ganti Sumber Bacaan';
+			case 'active_source_label': return ({required Object source}) => 'Sumber aktif: ${source}';
 			default: return null;
 		}
 	}

@@ -108,9 +108,11 @@ class HistoryPlayerPageState<T extends HistoryPlayerPage>
 
   /// Build the thumbnail for the history item.
   Widget buildThumbnail(MediaItem item) {
-    return Stack(
-      alignment: Alignment.bottomCenter,
-      children: [
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
         ColoredBox(
           color: theme.unselectedWidgetColor.withOpacity(0.1),
           child: AspectRatio(
@@ -171,13 +173,15 @@ class HistoryPlayerPageState<T extends HistoryPlayerPage>
                   : ((item.position / item.duration) > 0.97)
                       ? 1
                       : (item.position / item.duration),
-              backgroundColor: Colors.white.withOpacity(0.6),
-              valueColor: const AlwaysStoppedAnimation<Color>(Colors.red),
-              minHeight: 2,
+              backgroundColor: Colors.white.withValues(alpha: 0.6),
+              valueColor:
+                  AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
+              minHeight: 3,
             ),
           ),
         ),
-      ],
+        ],
+      ),
     );
   }
 

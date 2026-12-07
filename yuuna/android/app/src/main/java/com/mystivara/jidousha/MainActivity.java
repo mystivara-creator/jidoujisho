@@ -1,6 +1,6 @@
 // Derived from the AnkiDroid API Sample
 
-package app.arianneorpilla.yuuna;
+package com.mystivara.jidousha;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -21,8 +21,10 @@ import android.content.ContentResolver;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import java.io.File;
@@ -203,6 +205,12 @@ public class MainActivity extends AudioServiceActivity {
                                 mAnkiDroid.requestPermission(MainActivity.this, AD_PERM_REQUEST);
                             }
                             result.success(true);
+                            break;
+                        case "checkAnkidroidStatus":
+                            Map<String, Boolean> status = new HashMap<>();
+                            status.put("installed", AnkiDroidHelper.isApiAvailable(context));
+                            status.put("granted", !mAnkiDroid.shouldRequestPermission());
+                            result.success(status);
                             break;
                         case "addFileToMedia":
                             System.out.println(filename);

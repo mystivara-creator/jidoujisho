@@ -7,8 +7,8 @@ import 'package:yuuna/pages.dart';
 import 'package:yuuna/utils.dart';
 
 /// Appears at startup as the portal from which a user may select media and
-/// broadly select their activity of choice. The page characteristically has
-/// an [AppBar] and a [BottomNavigationBar].
+/// broadly select their activity of choice. Uses Material 3 [AppBar] and
+/// [NavigationBar].
 class HomePage extends BasePage {
   /// Construct an instance of the [HomePage].
   const HomePage({
@@ -22,9 +22,11 @@ class HomePage extends BasePage {
 class _HomePageState extends BasePageState<HomePage>
     with WidgetsBindingObserver {
   late final List<Widget> mediaTypeBodies;
-  late final List<BottomNavigationBarItem> navBarItems;
 
-  String get appName => appModel.packageInfo.appName;
+  String get appName =>
+      appModel.packageInfo.appName.isNotEmpty
+          ? appModel.packageInfo.appName
+          : 'Jidousha';
   String get appVersion => appModel.packageInfo.version;
 
   int get currentHomeTabIndex => appModel.currentHomeTabIndex;
@@ -41,31 +43,23 @@ class _HomePageState extends BasePageState<HomePage>
     /// cannot be used here, [ref.read] is used instead, via [appModelNoUpdate].
     mediaTypeBodies = List.unmodifiable(
         appModelNoUpdate.mediaTypes.values.map((mediaType) => mediaType.home));
-    navBarItems = List.unmodifiable(
-      appModelNoUpdate.mediaTypes.values.map(
-        (mediaType) => BottomNavigationBarItem(
-          activeIcon: Icon(mediaType.icon),
-          icon: Icon(mediaType.outlinedIcon),
-          label: t[mediaType.uniqueKey],
-        ),
-      ),
-    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       appModel.populateDefaultMapping(appModel.targetLanguage);
       appModel.populateBookmarks();
       if (appModel.isFirstTimeSetup) {
-        await appModel.showLanguageMenu();
-        appModel.setLastSelectedDictionaryFormat(
-            appModel.targetLanguage.standardFormat);
-
-        appModel.setFirstTimeSetupFlag();
+        await appModel.showOnboarding(isFirstTime: true);
+        if (mounted) {
+          setState(() {});
+        }
       }
     });
   }
 
   void refresh() {
-    setState(() {});
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
@@ -125,12 +119,20 @@ class _HomePageState extends BasePageState<HomePage>
   }
 
   Widget? buildBottomNavigationBar() {
-    return BottomNavigationBar(
-      onTap: switchTab,
-      currentIndex: currentHomeTabIndex,
-      items: navBarItems,
-      selectedFontSize: textTheme.labelSmall!.fontSize!,
-      unselectedFontSize: textTheme.labelSmall!.fontSize!,
+    final destinations = appModel.mediaTypes.values
+        .map(
+          (mediaType) => NavigationDestination(
+            selectedIcon: Icon(mediaType.icon),
+            icon: Icon(mediaType.outlinedIcon),
+            label: t[mediaType.uniqueKey],
+          ),
+        )
+        .toList();
+
+    return NavigationBar(
+      selectedIndex: currentHomeTabIndex,
+      onDestinationSelected: switchTab,
+      destinations: destinations,
     );
   }
 
@@ -166,27 +168,43 @@ class _HomePageState extends BasePageState<HomePage>
       notifier: appModel.incognitoNotifier,
       builder: (context, notifier, _) {
         return Padding(
-          padding: Spacing.of(context).insets.onlyLeft.normal,
-          child: Image.asset('assets/meta/icon.png'),
+          padding: const EdgeInsets.only(left: 12, top: 8, bottom: 8),
+          child: ClipOval(
+            child: Image.asset('assets/meta/icon.png'),
+          ),
         );
       },
     );
   }
 
   Widget buildTitle() {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           appName,
-          style: textTheme.titleLarge,
-        ),
-        const Space.extraSmall(),
-        Text(
-          appVersion,
-          style: textTheme.labelSmall!.copyWith(
-            letterSpacing: 0,
+          style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
+            letterSpacing: -0.3,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          decoration: BoxDecoration(
+            color: colorScheme.primaryContainer,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            appVersion,
+            style: textTheme.labelSmall?.copyWith(
+              color: colorScheme.onPrimaryContainer,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0,
+            ),
           ),
         ),
       ],
@@ -195,9 +213,35 @@ class _HomePageState extends BasePageState<HomePage>
 
   List<Widget> buildActions() {
     return [
+      buildLanguageChip(),
       buildCreatorButton(),
       buildShowMenuButton(),
     ];
+  }
+
+  Widget buildLanguageChip() {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(right: 4),
+      child: ActionChip(
+        avatar: Icon(
+          Icons.translate_rounded,
+          size: 16,
+          color: colorScheme.onSecondaryContainer,
+        ),
+        label: Text(
+          appModel.targetLanguage.languageName,
+          style: textTheme.labelMedium?.copyWith(
+            color: colorScheme.onSecondaryContainer,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: colorScheme.secondaryContainer.withValues(alpha: 0.75),
+        side: BorderSide.none,
+        visualDensity: VisualDensity.compact,
+        onPressed: appModel.showLanguageMenu,
+      ),
+    );
   }
 
   Widget buildResumeButton() {
@@ -210,10 +254,10 @@ class _HomePageState extends BasePageState<HomePage>
   }
 
   Widget buildCreatorButton() {
-    return JidoujishoIconButton(
+    return IconButton(
       tooltip: t.card_creator,
-      icon: Icons.note_add_outlined,
-      onTap: () => appModel.openCreator(
+      icon: const Icon(Icons.note_add_outlined),
+      onPressed: () => appModel.openCreator(
         ref: ref,
         killOnPop: false,
       ),
@@ -222,15 +266,8 @@ class _HomePageState extends BasePageState<HomePage>
 
   Widget buildShowMenuButton() {
     return PopupMenuButton<VoidCallback>(
-      splashRadius: 20,
-      padding: EdgeInsets.zero,
       tooltip: t.show_menu,
-      icon: Icon(
-        Icons.more_vert,
-        color: theme.iconTheme.color,
-        size: 24,
-      ),
-      color: Theme.of(context).popupMenuTheme.color,
+      icon: const Icon(Icons.more_vert),
       onSelected: (value) => value(),
       itemBuilder: (context) => getMenuItems(),
     );
@@ -249,13 +286,15 @@ class _HomePageState extends BasePageState<HomePage>
           if (icon != null)
             Icon(
               icon,
-              size: textTheme.bodyMedium?.fontSize,
-              color: color,
+              size: 20,
+              color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
             ),
-          if (icon != null) const Space.normal(),
-          Text(
-            label,
-            style: TextStyle(color: color),
+          if (icon != null) const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(color: color),
+            ),
           ),
         ],
       ),
@@ -277,14 +316,16 @@ class _HomePageState extends BasePageState<HomePage>
 
     if (selectedAction == null) {
       Future.delayed(const Duration(milliseconds: 50), () {
-        FocusScope.of(context).unfocus();
+        if (mounted) {
+          FocusScope.of(context).unfocus();
+        }
       });
     }
   }
 
   void browseToGithub() async {
     launchUrl(
-      Uri.parse('https://github.com/arianneorpilla/jidoujisho'),
+      Uri.parse('https://github.com/mystivara-creator/jidoujisho'),
       mode: LaunchMode.externalApplication,
     );
   }
@@ -292,20 +333,17 @@ class _HomePageState extends BasePageState<HomePage>
   void navigateToLicensePage() async {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) => Theme(
-          data: theme.copyWith(
-            cardColor: theme.colorScheme.background,
-          ),
-          child: LicensePage(
-            applicationName: appModel.packageInfo.appName,
-            applicationVersion: appModel.packageInfo.version,
-            applicationLegalese: t.legalese,
-            applicationIcon: Padding(
-              padding: Spacing.of(context).insets.all.normal,
+        builder: (context) => LicensePage(
+          applicationName: appName,
+          applicationVersion: appVersion,
+          applicationLegalese: t.legalese,
+          applicationIcon: Padding(
+            padding: Spacing.of(context).insets.all.normal,
+            child: ClipOval(
               child: Image.asset(
                 'assets/meta/icon.png',
-                height: 128,
-                width: 128,
+                height: 112,
+                width: 112,
               ),
             ),
           ),
@@ -317,19 +355,15 @@ class _HomePageState extends BasePageState<HomePage>
   List<PopupMenuItem<VoidCallback>> getMenuItems() {
     return [
       buildPopupItem(
-        label:
-            appModel.isDarkMode ? t.options_theme_light : t.options_theme_dark,
-        icon: appModel.isDarkMode ? Icons.light_mode : Icons.dark_mode,
-        action: appModel.toggleDarkMode,
+        label: t.options_appearance,
+        icon: Icons.palette_outlined,
+        action: appModel.showThemeMenu,
       ),
-      // if ((appModel.androidDeviceInfo.version.sdkInt ?? 0) >= 33)
-      //   buildPopupItem(
-      //     label: optionsPipMode,
-      //     icon: Icons.picture_in_picture,
-      //     action: () {
-      //       appModel.usePictureInPicture(ref: ref);
-      //     },
-      //   ),
+      buildPopupItem(
+        label: t.options_setup_guide,
+        icon: Icons.school_outlined,
+        action: () => appModel.showOnboarding(isFirstTime: false),
+      ),
       buildPopupItem(
         label: t.options_dictionaries,
         icon: Icons.auto_stories_rounded,
@@ -357,7 +391,7 @@ class _HomePageState extends BasePageState<HomePage>
       ),
       buildPopupItem(
         label: t.options_attribution,
-        icon: Icons.info,
+        icon: Icons.info_outline,
         action: navigateToLicensePage,
       ),
     ];

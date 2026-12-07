@@ -1,6 +1,6 @@
 // Derived from the AnkiDroid API Sample
 
-package app.arianneorpilla.yuuna;
+package com.mystivara.jidousha;
 
 import android.app.Activity;
 import android.content.Context;

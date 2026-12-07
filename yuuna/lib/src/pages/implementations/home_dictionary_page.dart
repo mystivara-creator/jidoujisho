@@ -64,10 +64,222 @@ class _HomeDictionaryPageState<T extends BaseTabPage> extends BaseTabPageState {
 
   /// This is shown as the body when [shouldPlaceholderBeShown] is true.
   Widget buildPlaceholder() {
-    return Center(
-      child: JidoujishoPlaceholderMessage(
-        icon: mediaType.outlinedIcon,
-        message: t.info_empty_home_tab,
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final int dictCount = appModel.dictionaries.length;
+    final bool hasDicts = dictCount > 0;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 76, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Status & Primary CTA Card
+          Card(
+            color: hasDicts
+                ? colorScheme.primaryContainer.withValues(alpha: 0.4)
+                : colorScheme.errorContainer.withValues(alpha: 0.45),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: hasDicts
+                              ? colorScheme.primaryContainer
+                              : colorScheme.errorContainer,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          hasDicts
+                              ? Icons.auto_stories_rounded
+                              : Icons.library_add_rounded,
+                          color: hasDicts
+                              ? colorScheme.onPrimaryContainer
+                              : colorScheme.onErrorContainer,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              hasDicts
+                                  ? t.home_dict_ready_title
+                                  : t.home_dict_no_dicts_title,
+                              style: textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            if (hasDicts) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                t.onboarding_dictionary_installed(
+                                    count: dictCount),
+                                style: textTheme.labelMedium?.copyWith(
+                                  color: colorScheme.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    hasDicts
+                        ? t.home_dict_ready_desc
+                        : t.home_dict_no_dicts_desc,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () async {
+                        if (hasDicts) {
+                          mediaType.floatingSearchBarController.open();
+                        } else {
+                          await appModel.showDictionaryMenu();
+                          if (mounted) {
+                            setState(() {});
+                          }
+                        }
+                      },
+                      icon: Icon(hasDicts
+                          ? Icons.search_rounded
+                          : Icons.file_upload_outlined),
+                      label: Text(hasDicts
+                          ? t.home_action_search_word
+                          : t.onboarding_dictionary_import_btn),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 20),
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 10),
+            child: Text(
+              t.home_quickstart_title,
+              style: textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+
+          // Quick Actions Grid
+          Row(
+            children: [
+              Expanded(
+                child: _buildQuickActionTile(
+                  context: context,
+                  icon: Icons.search_rounded,
+                  label: t.home_action_search_word,
+                  onTap: () => mediaType.floatingSearchBarController.open(),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _buildQuickActionTile(
+                  context: context,
+                  icon: Icons.auto_stories_outlined,
+                  label: t.home_action_manage_dicts,
+                  onTap: () async {
+                    await appModel.showDictionaryMenu();
+                    if (mounted) {
+                      setState(() {});
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _buildQuickActionTile(
+                  context: context,
+                  icon: Icons.note_add_outlined,
+                  label: t.home_action_create_card,
+                  onTap: () => appModel.openCreator(
+                    ref: ref,
+                    killOnPop: false,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _buildQuickActionTile(
+                  context: context,
+                  icon: Icons.school_outlined,
+                  label: t.home_action_setup_guide,
+                  onTap: () => appModel.showOnboarding(isFirstTime: false),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActionTile({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: colorScheme.onSecondaryContainer,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -95,21 +307,21 @@ class _HomeDictionaryPageState<T extends BaseTabPage> extends BaseTabPageState {
   /// the elements below the search bar when unselected.
   @override
   Widget buildFloatingSearchBar() {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return FloatingSearchBar(
       isScrollControlled: true,
       hint: t.search_ellipsis,
       controller: mediaType.floatingSearchBarController,
       builder: buildFloatingSearchBody,
-      borderRadius: BorderRadius.zero,
+      borderRadius: BorderRadius.circular(28),
       elevation: 0,
-      backgroundColor: appModel.isDarkMode
-          ? const Color.fromARGB(255, 30, 30, 30)
-          : const Color.fromARGB(255, 229, 229, 229),
-      backdropColor: appModel.isDarkMode ? Colors.black : Colors.white,
-      accentColor: theme.colorScheme.primary,
-      scrollPadding: const EdgeInsets.only(top: 6, bottom: 56),
-      transitionDuration: Duration.zero,
-      margins: const EdgeInsets.symmetric(horizontal: 6),
+      backgroundColor: colorScheme.surfaceContainerHigh,
+      backdropColor: Theme.of(context).scaffoldBackgroundColor,
+      accentColor: colorScheme.primary,
+      scrollPadding: const EdgeInsets.only(top: 8, bottom: 56),
+      transitionDuration: const Duration(milliseconds: 180),
+      margins: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       width: double.maxFinite,
       transition: SlideFadeFloatingSearchBarTransition(),
       automaticallyImplyBackButton: false,

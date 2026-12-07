@@ -54,22 +54,22 @@ abstract class BaseTabPageState<T extends BaseTabPage> extends BasePageState {
   /// [buildSearchBarBody] will take the place of the remainder tab body, or
   /// the elements below the search bar when unselected.
   Widget buildFloatingSearchBar() {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return mediaSource.buildBar() ??
         FloatingSearchBar(
           isScrollControlled: true,
           hint: mediaSource.getLocalisedSourceName(appModel),
           controller: mediaType.floatingSearchBarController,
           builder: (_, __) => const SizedBox.shrink(),
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.circular(28),
           elevation: 0,
-          backgroundColor: appModel.isDarkMode
-              ? const Color.fromARGB(255, 30, 30, 30)
-              : const Color.fromARGB(255, 229, 229, 229),
-          backdropColor: appModel.isDarkMode ? Colors.black : Colors.white,
-          accentColor: theme.colorScheme.primary,
-          scrollPadding: const EdgeInsets.only(top: 6, bottom: 56),
-          transitionDuration: Duration.zero,
-          margins: const EdgeInsets.symmetric(horizontal: 6),
+          backgroundColor: colorScheme.surfaceContainerHigh,
+          backdropColor: Theme.of(context).scaffoldBackgroundColor,
+          accentColor: colorScheme.primary,
+          scrollPadding: const EdgeInsets.only(top: 8, bottom: 56),
+          transitionDuration: const Duration(milliseconds: 180),
+          margins: const EdgeInsets.fromLTRB(12, 8, 12, 8),
           width: double.maxFinite,
           transition: SlideFadeFloatingSearchBarTransition(),
           automaticallyImplyBackButton: false,

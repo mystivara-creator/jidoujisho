@@ -9,6 +9,7 @@ import 'package:cancelable_compute/cancelable_compute.dart' as cancelable;
 import 'package:collection/collection.dart';
 import 'package:clipboard/clipboard.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:external_app_launcher/external_app_launcher.dart';
 import 'package:external_path/external_path.dart';
 import 'package:flutter/foundation.dart';
@@ -428,169 +429,230 @@ class AppModel with ChangeNotifier {
         labelSmall: textStyle,
       );
 
-  /// Shows when the current mode is a light theme.
-  ThemeData get theme => ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        unselectedWidgetColor: Colors.black54,
-        textTheme: textTheme,
-        appBarTheme: const AppBarTheme(
-          elevation: 0,
-          centerTitle: false,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-        ),
-        switchTheme: SwitchThemeData(
-          thumbColor: MaterialStateColor.resolveWith((states) {
-            return states.contains(MaterialState.selected)
-                ? Colors.red
-                : Colors.white;
-          }),
-          trackColor: MaterialStateColor.resolveWith((states) {
-            return states.contains(MaterialState.selected)
-                ? Colors.red.withOpacity(0.5)
-                : Colors.grey;
-          }),
-        ),
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          elevation: 0,
-          type: BottomNavigationBarType.fixed,
-          selectedLabelStyle: textTheme.labelSmall,
-          unselectedLabelStyle: textTheme.labelSmall,
-          showSelectedLabels: true,
-          showUnselectedLabels: true,
-          backgroundColor: Colors.white,
-        ),
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(),
-        ),
-        dialogTheme: const DialogTheme(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(),
-        ),
-        cardColor: Colors.white,
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: Colors.black,
-          ),
-        ),
-        listTileTheme: ListTileThemeData(
-          dense: true,
-          selectedTileColor: Colors.grey.shade300,
-          selectedColor: Colors.black,
-          horizontalTitleGap: 0,
-        ),
-        inputDecorationTheme: const InputDecorationTheme(
-          enabledBorder: UnderlineInputBorder(
-            borderSide: BorderSide(
-              color: Colors.black54,
-            ),
-          ),
-          focusedBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: Colors.red),
-          ),
-        ),
-        scrollbarTheme: ScrollbarThemeData(
-          thickness: MaterialStateProperty.all(3),
-          thumbVisibility: MaterialStateProperty.all(true),
-        ),
-        sliderTheme: const SliderThemeData(
-          thumbColor: Colors.red,
-          activeTrackColor: Colors.red,
-          inactiveTrackColor: Colors.grey,
-          trackShape: RectangularSliderTrackShape(),
-          trackHeight: 2,
-          thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6),
-        ),
-        colorScheme: ColorScheme.fromSwatch()
-            .copyWith(
-              primary: Colors.red,
-              secondary: Colors.red,
-              brightness: Brightness.light,
-            )
-            .copyWith(background: Colors.white),
+  /// Default Material 3 seed color (Jidousha crimson).
+  static const Color defaultSeedColor = Color(0xFFD32F2F);
+
+  /// Build the Material 3 light theme, optionally using a Material You
+  /// [dynamicScheme] from Android 12+.
+  ThemeData buildLightTheme(ColorScheme? dynamicScheme) {
+    final ColorScheme colorScheme = (useDynamicColor && dynamicScheme != null)
+        ? dynamicScheme.harmonized()
+        : ColorScheme.fromSeed(
+            seedColor: defaultSeedColor,
+            brightness: Brightness.light,
+          );
+
+    return _buildMaterial3Theme(colorScheme: colorScheme, isAmoled: false);
+  }
+
+  /// Build the Material 3 dark theme, optionally using a Material You
+  /// [dynamicScheme] from Android 12+ and optional AMOLED pure black surfaces.
+  ThemeData buildDarkTheme(ColorScheme? dynamicScheme) {
+    ColorScheme colorScheme = (useDynamicColor && dynamicScheme != null)
+        ? dynamicScheme.harmonized()
+        : ColorScheme.fromSeed(
+            seedColor: defaultSeedColor,
+            brightness: Brightness.dark,
+          );
+
+    if (isAmoledDark) {
+      colorScheme = colorScheme.copyWith(
+        surface: Colors.black,
+        surfaceContainerLowest: Colors.black,
+        surfaceContainerLow: const Color(0xFF0E0E10),
+        surfaceContainer: const Color(0xFF141416),
+        surfaceContainerHigh: const Color(0xFF1C1C1F),
+        surfaceContainerHighest: const Color(0xFF252529),
       );
+    }
+
+    return _buildMaterial3Theme(colorScheme: colorScheme, isAmoled: isAmoledDark);
+  }
+
+  ThemeData _buildMaterial3Theme({
+    required ColorScheme colorScheme,
+    required bool isAmoled,
+  }) {
+    final bool isDark = colorScheme.brightness == Brightness.dark;
+    final Color scaffoldBg = isAmoled ? Colors.black : colorScheme.surface;
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: scaffoldBg,
+      textTheme: textTheme.apply(
+        bodyColor: colorScheme.onSurface,
+        displayColor: colorScheme.onSurface,
+      ),
+      unselectedWidgetColor: colorScheme.onSurfaceVariant,
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        scrolledUnderElevation: 2,
+        centerTitle: false,
+        backgroundColor: scaffoldBg,
+        surfaceTintColor: colorScheme.surfaceTint,
+        foregroundColor: colorScheme.onSurface,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: isAmoled
+            ? const Color(0xFF0A0A0C)
+            : colorScheme.surfaceContainer,
+        indicatorColor: colorScheme.secondaryContainer,
+        elevation: 0,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return IconThemeData(color: colorScheme.onSecondaryContainer);
+          }
+          return IconThemeData(color: colorScheme.onSurfaceVariant);
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final base = textTheme.labelMedium ?? const TextStyle(fontSize: 12);
+          if (states.contains(WidgetState.selected)) {
+            return base.copyWith(
+              color: colorScheme.onSurface,
+              fontWeight: FontWeight.w600,
+            );
+          }
+          return base.copyWith(
+            color: colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          );
+        }),
+      ),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        elevation: 0,
+        type: BottomNavigationBarType.fixed,
+        selectedLabelStyle: textTheme.labelSmall,
+        unselectedLabelStyle: textTheme.labelSmall,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
+        backgroundColor: scaffoldBg,
+        selectedItemColor: colorScheme.primary,
+        unselectedItemColor: colorScheme.onSurfaceVariant,
+      ),
+      cardTheme: CardThemeData(
+        color: isAmoled
+            ? const Color(0xFF121215)
+            : colorScheme.surfaceContainerLow,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: colorScheme.outlineVariant.withValues(alpha: isDark ? 0.45 : 0.6),
+          ),
+        ),
+        margin: EdgeInsets.zero,
+      ),
+      cardColor: isAmoled
+          ? const Color(0xFF121215)
+          : colorScheme.surfaceContainerLow,
+      dialogTheme: DialogThemeData(
+        backgroundColor: isAmoled
+            ? const Color(0xFF141418)
+            : colorScheme.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: isAmoled
+            ? const Color(0xFF18181C)
+            : colorScheme.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
+        elevation: 3,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: isAmoled
+            ? const Color(0xFF121215)
+            : colorScheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: colorScheme.primary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        selectedTileColor: colorScheme.secondaryContainer.withValues(alpha: 0.6),
+        selectedColor: colorScheme.onSecondaryContainer,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: colorScheme.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: colorScheme.outlineVariant),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+        ),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thickness: WidgetStateProperty.all(3),
+        radius: const Radius.circular(8),
+        thumbVisibility: WidgetStateProperty.all(true),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: colorScheme.primary,
+        inactiveTrackColor: colorScheme.surfaceContainerHighest,
+        thumbColor: colorScheme.primary,
+        trackHeight: 4,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+    );
+  }
+
+  /// Shows when the current mode is a light theme.
+  ThemeData get theme => buildLightTheme(null);
 
   /// Shows when the current mode is a dark theme.
-  ThemeData get darkTheme => ThemeData(
-        scaffoldBackgroundColor: Colors.black,
-        textTheme: textTheme,
-        switchTheme: SwitchThemeData(
-          thumbColor: MaterialStateColor.resolveWith((states) {
-            return states.contains(MaterialState.selected)
-                ? Colors.red
-                : Colors.grey;
-          }),
-          trackColor: MaterialStateColor.resolveWith((states) {
-            return states.contains(MaterialState.selected)
-                ? Colors.red.withOpacity(0.5)
-                : Colors.grey;
-          }),
-        ),
-        appBarTheme: const AppBarTheme(
-          elevation: 0,
-          centerTitle: false,
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-        ),
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          elevation: 0,
-          type: BottomNavigationBarType.fixed,
-          selectedLabelStyle: textTheme.labelSmall,
-          unselectedLabelStyle: textTheme.labelSmall,
-          showSelectedLabels: true,
-          showUnselectedLabels: true,
-          backgroundColor: Colors.black,
-        ),
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Color.fromARGB(255, 30, 30, 30),
-          shape: RoundedRectangleBorder(),
-        ),
-        dialogTheme: const DialogTheme(
-          backgroundColor: Color.fromARGB(255, 30, 30, 30),
-          shape: RoundedRectangleBorder(),
-        ),
-        cardColor: const Color.fromARGB(255, 30, 30, 30),
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: Colors.white,
-          ),
-        ),
-        listTileTheme: ListTileThemeData(
-          dense: true,
-          selectedTileColor: Colors.grey.shade600,
-          selectedColor: Colors.white,
-          horizontalTitleGap: 0,
-        ),
-        inputDecorationTheme: const InputDecorationTheme(
-          enabledBorder: UnderlineInputBorder(
-            borderSide: BorderSide(
-              color: Colors.white70,
-            ),
-          ),
-          focusedBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: Colors.red),
-          ),
-        ),
-        scrollbarTheme: ScrollbarThemeData(
-          thumbVisibility: MaterialStateProperty.all(true),
-        ),
-        sliderTheme: const SliderThemeData(
-          thumbColor: Colors.red,
-          activeTrackColor: Colors.red,
-          inactiveTrackColor: Colors.grey,
-          trackShape: RectangularSliderTrackShape(),
-          trackHeight: 2,
-          thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6),
-        ),
-        colorScheme: ColorScheme.fromSwatch()
-            .copyWith(
-              primary: Colors.red,
-              secondary: Colors.red,
-              brightness: Brightness.dark,
-            )
-            .copyWith(background: Colors.black),
-      );
+  ThemeData get darkTheme => buildDarkTheme(null);
 
   /// Get the sentence to be used by the [SentenceField] upon card creation.
   JidoujishoTextSelection getCurrentSentence() {
@@ -728,6 +790,7 @@ class AppModel with ChangeNotifier {
     final List<Locale> availableLocales = List<Locale>.unmodifiable(
       [
         const Locale('en', 'US'),
+        const Locale('id', 'ID'),
       ],
     );
 
@@ -1147,6 +1210,11 @@ class AppModel with ChangeNotifier {
     _preferences = await Hive.openBox('appModel');
     _dictionaryHistory = await Hive.openBox('dictionaryHistory');
 
+    /// Sync UI translations with persisted app locale.
+    final String savedLocaleTag =
+        _preferences.get('app_locale', defaultValue: 'en-US');
+    LocaleSettings.setLocaleRaw(savedLocaleTag.split('-').first);
+
     /// Perform startup activities unnecessary to further initialisation here.
     await requestExternalStoragePermissions();
     await requestAnkidroidPermissions();
@@ -1252,10 +1320,37 @@ class AppModel with ChangeNotifier {
     return isDarkMode;
   }
 
-  /// Toggle between light and dark mode.
-  void toggleDarkMode() async {
-    await _preferences.put('is_dark_mode', !isDarkMode);
-    Restart.restartApp();
+  /// Get whether AMOLED pure black surfaces should be used in dark mode.
+  bool get isAmoledDark {
+    return _preferences.get('is_amoled_dark', defaultValue: false);
+  }
+
+  /// Get whether Material You dynamic colors should be used on Android 12+.
+  bool get useDynamicColor {
+    return _preferences.get('use_dynamic_color', defaultValue: true);
+  }
+
+  /// Toggle between light and dark mode immediately without restarting.
+  Future<void> toggleDarkMode() async {
+    await setDarkMode(!isDarkMode);
+  }
+
+  /// Persist dark mode setting and update UI immediately.
+  Future<void> setDarkMode(bool value) async {
+    await _preferences.put('is_dark_mode', value);
+    notifyListeners();
+  }
+
+  /// Persist AMOLED black dark mode setting and update UI immediately.
+  Future<void> setAmoledDark(bool value) async {
+    await _preferences.put('is_amoled_dark', value);
+    notifyListeners();
+  }
+
+  /// Persist Material You dynamic color setting and update UI immediately.
+  Future<void> setUseDynamicColor(bool value) async {
+    await _preferences.put('use_dynamic_color', value);
+    notifyListeners();
   }
 
   /// Get the target language from persisted preferences.
@@ -1291,7 +1386,7 @@ class AppModel with ChangeNotifier {
     String localeTag =
         _preferences.get('app_locale', defaultValue: defaultLocaleTag);
 
-    return locales[localeTag]!;
+    return locales[localeTag] ?? locales.values.first;
   }
 
   /// Get the last selected model from persisted preferences.
@@ -1339,9 +1434,10 @@ class AppModel with ChangeNotifier {
     notifyListeners();
   }
 
-  /// Persist a new app locale in preferences.
+  /// Persist a new app locale in preferences and update translations live.
   Future<void> setAppLocale(String localeTag) async {
-    await _preferences.put('appf_locale', localeTag);
+    await _preferences.put('app_locale', localeTag);
+    LocaleSettings.setLocaleRaw(localeTag.split('-').first);
     notifyListeners();
   }
 
@@ -1408,6 +1504,25 @@ class AppModel with ChangeNotifier {
       context: navigatorKey.currentContext!,
       builder: (context) => LanguageDialogPage(
         isFirstTimeSetup: isFirstTimeSetup,
+      ),
+    );
+  }
+
+  /// Show the Material 3 appearance and theme picker dialog.
+  Future<void> showThemeMenu() async {
+    await showDialog(
+      barrierDismissible: true,
+      context: navigatorKey.currentContext!,
+      builder: (context) => const ThemeDialogPage(),
+    );
+  }
+
+  /// Launch the full-screen first-install onboarding & setup wizard.
+  Future<void> showOnboarding({bool isFirstTime = false}) async {
+    await Navigator.of(navigatorKey.currentContext!).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (context) => OnboardingPage(isFirstTime: isFirstTime),
       ),
     );
   }
@@ -1909,6 +2024,23 @@ class AppModel with ChangeNotifier {
   /// startup.
   Future<void> requestAnkidroidPermissions() async {
     await methodChannel.invokeMethod('requestAnkidroidPermissions');
+  }
+
+  /// Checks whether AnkiDroid is installed and whether API permission has been
+  /// granted. Returns a map with `'installed'` and `'granted'` booleans.
+  Future<Map<String, bool>> checkAnkidroidStatus() async {
+    try {
+      final result = await methodChannel.invokeMethod('checkAnkidroidStatus');
+      if (result is Map) {
+        return {
+          'installed': result['installed'] == true,
+          'granted': result['granted'] == true,
+        };
+      }
+    } catch (e) {
+      debugPrint('Failed to check AnkiDroid status: $e');
+    }
+    return {'installed': false, 'granted': false};
   }
 
   /// Adds the default 'jidoujisho Kinomoto' model to the list of Anki card types.

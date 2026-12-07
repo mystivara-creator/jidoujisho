@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -87,7 +88,9 @@ void main() {
     runApp(
       UncontrolledProviderScope(
         container: container,
-        child: const JidoujishoApp(),
+        child: TranslationProvider(
+          child: const JidoujishoApp(),
+        ),
       ),
     );
   }, (exception, stack) {
@@ -350,26 +353,31 @@ class _JidoujishoAppState extends ConsumerState<JidoujishoApp>
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      navigatorKey: appModel.navigatorKey,
-      home: home,
-      locale: locale,
-      localizationsDelegates: const [
-        JidoujishoLocalizationsDelegate(),
-      ],
-      supportedLocales: appModel.locales.values,
-      themeMode: themeMode,
-      theme: appModel.theme,
-      darkTheme: appModel.darkTheme,
-      // This is responsible for the initialising the global spacing across
-      // the entire project, making use of the [spaces] package.
-      builder: (context, child) => Spacing(
-        dataBuilder: (context) {
-          return SpacingData.generate(10);
-        },
-        child: child!,
-      ),
+    return DynamicColorBuilder(
+      builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
+        return MaterialApp(
+          title: 'Jidousha',
+          debugShowCheckedModeBanner: false,
+          navigatorKey: appModel.navigatorKey,
+          home: home,
+          locale: locale,
+          localizationsDelegates: const [
+            JidoujishoLocalizationsDelegate(),
+          ],
+          supportedLocales: appModel.locales.values,
+          themeMode: themeMode,
+          theme: appModel.buildLightTheme(lightDynamic),
+          darkTheme: appModel.buildDarkTheme(darkDynamic),
+          // This is responsible for the initialising the global spacing across
+          // the entire project, making use of the [spaces] package.
+          builder: (context, child) => Spacing(
+            dataBuilder: (context) {
+              return SpacingData.generate(10);
+            },
+            child: child!,
+          ),
+        );
+      },
     );
   }
 
@@ -387,8 +395,8 @@ class _JidoujishoAppState extends ConsumerState<JidoujishoApp>
   ThemeMode get themeMode =>
       appModel.isDarkMode ? ThemeMode.dark : ThemeMode.light;
 
-  /// The current locale, dependent on the active target language.
-  Locale get locale => appModel.targetLanguage.locale;
+  /// The current locale, dependent on the active app locale.
+  Locale get locale => appModel.appLocale;
 }
 
 /// Used to override certain strings.
@@ -404,12 +412,11 @@ class JidoujishoLocalizationsDelegate
   const JidoujishoLocalizationsDelegate();
   @override
   bool isSupported(Locale locale) {
-    return locale == const Locale('en', 'US');
+    return true;
   }
 
   @override
   Future<JidoujishoLocalizations> load(Locale locale) {
-    assert(locale == const Locale('en', 'US'), 'Locale must be supported.');
     return SynchronousFuture<JidoujishoLocalizations>(
         JidoujishoLocalizations());
   }

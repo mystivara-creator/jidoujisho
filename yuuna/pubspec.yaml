@@ -1,10 +1,10 @@
 name: yuuna
 description: A full-featured immersion language learning suite for mobile.
 publish_to: 'none'
-version: 2.9.1+200
+version: 3.0.0+300
 environment:
-  sdk: ">=3.0.0<4.0.0"
-  flutter: "^3.13.5"
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.13.5"
 
 dependencies:
   async_zip: ^0.1.0
@@ -29,6 +29,7 @@ dependencies:
   device_info_plus: ^8.1.0
   dio: ^5.1.1
   document_file_save_plus: ^2.0.0
+  dynamic_color: ^1.7.0
   expandable: ^5.0.1
   external_app_launcher: ^3.1.0
   external_path: ^1.0.1
