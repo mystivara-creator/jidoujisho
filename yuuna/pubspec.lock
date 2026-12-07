@@ -230,10 +230,10 @@ packages:
     dependency: "direct main"
     description:
       name: carousel_slider
-      sha256: "9c695cc963bf1d04a47bd6021f68befce8970bcd61d24938e1fb0918cf5d9c42"
+      sha256: febf4b0163e0242adc13d7a863b04965351f59e7dfea56675c7c2caa7bcd7476
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.1"
+    version: "5.1.2"
   change_notifier_builder:
     dependency: "direct main"
     description:
@@ -306,6 +306,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.17.2"
+  colorize:
+    dependency: transitive
+    description:
+      name: colorize
+      sha256: "584746cd6ba1cba0633b6720f494fe6f9601c4170f0666c1579d2aa2a61071ba"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
   convert:
     dependency: transitive
     description:
@@ -736,13 +744,13 @@ packages:
     source: hosted
     version: "2.3.6"
   flutter_rust_bridge:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: flutter_rust_bridge
-      sha256: "02720226035257ad0b571c1256f43df3e1556a499f6bcb004849a0faaa0e87f0"
+      sha256: c039cb7b21d11665591557c1bf1d558f8db549a260cc69d455f30443a883f95c
       url: "https://pub.dev"
     source: hosted
-    version: "1.82.6"
+    version: "1.77.1"
   flutter_staggered_grid_view:
     dependency: "direct main"
     description:
@@ -1165,11 +1173,9 @@ packages:
   material_floating_search_bar:
     dependency: "direct main"
     description:
-      path: "."
-      ref: jidoujisho
-      resolved-ref: "450750544f09582cf18728f31988e38d2e0716ce"
-      url: "https://github.com/arianneorpilla/material_floating_search_bar"
-    source: git
+      path: "packages/material_floating_search_bar"
+      relative: true
+    source: path
     version: "0.3.7"
   mecab_dart:
     dependency: "direct main"
@@ -1207,10 +1213,10 @@ packages:
     dependency: "direct main"
     description:
       name: network_to_file_image
-      sha256: "47528730539abf61ea9b5edf30fe2803b5f8212b2049e1a6cb3b564acadc46dc"
+      sha256: "183d1c982776b1066564118ef3fea985b0618aca7d457c3a7728b38afbcf0648"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.1"
+    version: "7.0.2"
   nowplaying:
     dependency: "direct main"
     description:
@@ -1432,10 +1438,10 @@ packages:
     dependency: transitive
     description:
       name: puppeteer
-      sha256: "59e723cc5b69537159a7c34efd645dc08a6a1ac4647d7d7823606802c0f93cdb"
+      sha256: "017d4f29253b3943306d907128f9fd227d25e6696964bd7950d098e9fb62a511"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.0"
+    version: "2.25.1"
   quiver:
     dependency: "direct main"
     description:
@@ -1504,11 +1510,9 @@ packages:
   ruby_text:
     dependency: "direct main"
     description:
-      path: "."
-      ref: cb723f87c9ac575aa735b40016c0ffb3242d921e
-      resolved-ref: cb723f87c9ac575aa735b40016c0ffb3242d921e
-      url: "https://github.com/arianneorpilla/RubyText"
-    source: git
+      path: "packages/ruby_text"
+      relative: true
+    source: path
     version: "3.0.1"
   rxdart:
     dependency: transitive
@@ -1862,7 +1866,7 @@ packages:
     source: hosted
     version: "3.0.6"
   uuid:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: uuid
       sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
@@ -1993,13 +1997,13 @@ packages:
     source: hosted
     version: "2.4.0"
   win32:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: win32
-      sha256: "5a751eddf9db89b3e5f9d50c20ab8612296e4e8db69009788d6c8b060a84191c"
+      sha256: d7cb55e04cd34096cd3a79b3330245f54cb96a370a1c27adb3c84b917de8b08e
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.4"
+    version: "5.15.0"
   win32_registry:
     dependency: transitive
     description:
