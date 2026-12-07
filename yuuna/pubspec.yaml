@@ -34,7 +34,7 @@ dependencies:
   external_app_launcher: ^3.1.0
   external_path: ^1.0.1
   favicon: ^1.1.1
-  file_picker: ^5.3.0
+  file_picker: ^8.1.2
   filesystem_picker:
     path: packages/filesystem_picker
   float_column: ^3.0.0
