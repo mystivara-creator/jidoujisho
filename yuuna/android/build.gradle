@@ -30,6 +30,11 @@ subprojects {
                     }
                 }
                 compileSdkVersion 35
+                defaultConfig {
+                    if (minSdkVersion == null || minSdkVersion.apiLevel < 21) {
+                        minSdkVersion 21
+                    }
+                }
             }
         }
     }
