@@ -47,6 +47,13 @@ subprojects {
                     if (minSdkVersion == null || minSdkVersion.apiLevel < 21) {
                         minSdkVersion 21
                     }
+                    if (project.name == 'mecab_dart') {
+                        externalNativeBuild {
+                            cmake {
+                                cppFlags "-std=c++14 -Wno-register"
+                            }
+                        }
+                    }
                 }
             }
         }
