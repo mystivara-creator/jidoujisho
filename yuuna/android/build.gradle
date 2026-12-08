@@ -46,6 +46,9 @@ subprojects {
                 }
             }
         }
+        project.tasks.withType(JavaCompile).configureEach {
+            options.compilerArgs.removeAll(['-Werror'])
+        }
     }
 }
 subprojects {
