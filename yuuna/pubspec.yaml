@@ -154,7 +154,7 @@ dependency_overrides:
   path: ^1.9.0
   record_mp3_plus: ^1.2.0
   uuid: ^4.4.2
-  win32: ^5.5.0
+  win32: 5.10.1
   wakelock_windows:
     git:
       url: https://github.com/diegotori/wakelock
