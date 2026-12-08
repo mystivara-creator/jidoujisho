@@ -92,7 +92,7 @@ dependencies:
     git: 
       url: https://github.com/arianneorpilla/nowplaying
       ref: 290ee1097d67cafc50f3aba1ba5bba01e758d877
-  package_info_plus: ^4.0.2
+  package_info_plus: ^8.0.2
   path: ^1.8.2
   path_provider: ^2.0.13
   permission_handler: ^10.2.0
@@ -100,9 +100,7 @@ dependencies:
   quiver: ^3.2.1
   recase: ^4.1.0
   receive_intent:
-    git:
-      url: https://github.com/arianneorpilla/receive_intent
-      ref: 3854d07f8f4e9d5a78589639b18b5d454ddf54a0
+    path: packages/receive_intent
   remove_emoji: ^0.0.7
   reorderables: ^0.6.0
   restart_app: ^1.1.2
