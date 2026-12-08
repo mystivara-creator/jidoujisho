@@ -531,7 +531,7 @@ class AppModel with ChangeNotifier {
         selectedItemColor: colorScheme.primary,
         unselectedItemColor: colorScheme.onSurfaceVariant,
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: isAmoled
             ? const Color(0xFF121215)
             : colorScheme.surfaceContainerLow,
@@ -547,7 +547,7 @@ class AppModel with ChangeNotifier {
       cardColor: isAmoled
           ? const Color(0xFF121215)
           : colorScheme.surfaceContainerLow,
-      dialogTheme: DialogThemeData(
+      dialogTheme: DialogTheme(
         backgroundColor: isAmoled
             ? const Color(0xFF141418)
             : colorScheme.surfaceContainerHigh,
