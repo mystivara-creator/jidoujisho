@@ -37,7 +37,7 @@ dependencies:
   file_picker: ^8.1.2
   filesystem_picker:
     path: packages/filesystem_picker
-  float_column: ^2.2.2
+  float_column: ^4.2.1
   flutter:
     sdk: flutter
   flutter_archive: ^5.0.0
